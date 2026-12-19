@@ -484,3 +484,8 @@ footer{padding:34px 24px 26px;}
 .vid.v{aspect-ratio:9/16; max-width:360px; margin:0 auto;}
 .vid-item.v .vid-t{text-align:center;}
 .vid-grid{align-items:start;}
+
+.ph-meta a[href="#videos"]{padding:5px 12px;border-radius:9px;background:var(--accent-btn);color:white;font-weight:700;}
+.vid-item[id]{scroll-margin-top:115px;}
+.vid-item p{margin-top:8px;line-height:1.85;font-size:15px;}
+.vid-item .more-link{margin-top:10px;}
