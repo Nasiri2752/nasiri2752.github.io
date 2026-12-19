@@ -560,8 +560,8 @@ def build_projects_index(L):
 def build_project(p, i, L):
     d, u = p[L], UI[L]
     path, alt = url("project", L, p["slug"]), url("project", "en" if L == "fa" else "fa", p["slug"])
-    title = f'{d["title"]} | {NAME[L]}'
-    desc = d["short"] + " " + plain(d["desc"][0])
+    title = d.get("seo_title") or f'{d["title"]} | {NAME[L]}'
+    desc = d.get("seo_desc") or d["short"] + " " + plain(d["desc"][0])
     desc = desc if len(desc) < 300 else desc[:297].rsplit(" ", 1)[0] + "…"
     og = f"/og/{p['slug']}.jpg" if p["imgs"] else "/og-image.jpg"
     imgs_abs = [BASE + "/" + im[0] for im in p["imgs"]]
@@ -591,20 +591,33 @@ def build_project(p, i, L):
         gal = f'<div class="pp-ph">{svg(ICON["image"], 64)}<span>{u["no_photo"]}</span></div>'
     vids = ""
     if p.get("videos"):
+        videos = sorted(p["videos"], key=lambda v: v.get("language") != L)
         def vid_html(v):
             if v.get("file"):
                 vc = " v" if v.get("vertical") else ""
-                return (f'<div class="vid-item{vc}"><div class="vid{vc}"><video controls preload="none" playsinline poster="/{v["poster"]}" data-id="{esc(v["id"])}">'
-                        f'<source src="/{v["file"]}" type="video/mp4"></video></div><div class="vid-t">{v[L]}</div></div>')
+                details = ""
+                if v.get("language") or v.get("paper"):
+                    label = ("مقاله در Scientific Reports" if L == "fa" else "Read the Scientific Reports paper") if v.get("paper") else ("تماشا در آپارات" if L == "fa" else "Watch on Aparat")
+                    link = DOI if v.get("paper") else v["aparat"]
+                    details = f'<p>{esc(v["desc_" + L])}</p><a class="more-link" href="{esc(link)}">{label} ↗</a>'
+                return (f'<div id="video-{esc(v["id"])}" class="vid-item{vc}"><div class="vid{vc}"><video aria-label="{esc(plain(v[L]))}" controls preload="none" playsinline poster="/{v["poster"]}" data-id="{esc(v["id"])}">'
+                        f'<source src="/{v["file"]}" type="video/mp4"></video></div><div class="vid-t">{v[L]}</div>{details}</div>')
             return (f'<div><div class="vid"><iframe src="https://www.aparat.com/video/video/embed/videohash/{esc(v["aparat"])}/vt/frame" '
                     f'title="{esc(v[L])}" loading="lazy" allowfullscreen></iframe></div><div class="vid-t">{v[L]}</div></div>')
         one = " one" if len(p["videos"]) == 1 else ""
-        vids = (f'<section class="block soft"><div class="wrap">{head_block(u["videos"], d["title"])}<div class="vid-grid{one}">'
-                + "".join(vid_html(v) for v in p["videos"]) + "</div></div></section>")
-        for v in p["videos"]:
+        vids = (f'<section id="videos" class="block soft"><div class="wrap">{head_block(u["videos"], d["title"])}<div class="vid-grid{one}">'
+                + "".join(vid_html(v) for v in videos) + "</div></div></section>")
+        for v in videos:
             vo = {"@type": "VideoObject", "name": v[L], "description": v.get("desc_" + L, v[L]), "uploadDate": v.get("date", p["date"]),
                   "creator": {"@id": PERSON_ID}, "about": {"@id": absu(path) + "#work"}}
             if v.get("file"):
+                vo["@id"] = absu(path) + "#video-" + v["id"]
+                work.setdefault("video", []).append({"@id": vo["@id"]})
+                if v.get("language"):
+                    vo.update(inLanguage=v["language"], sameAs=v["aparat"])
+                if v.get("paper"):
+                    nodes.append(scholarly())
+                    vo["citation"] = work["citation"] = {"@id": DOI}
                 vo.update(contentUrl=BASE + "/" + v["file"], thumbnailUrl=BASE + "/" + v["poster"], duration=v.get("duration", ""))
             else:
                 vo.update(embedUrl="https://www.aparat.com/video/video/embed/videohash/" + v["aparat"] + "/vt/frame", url="https://www.aparat.com/v/" + v["aparat"])
@@ -616,6 +629,8 @@ def build_project(p, i, L):
             + "".join(media_card(m, L) for m in rel) + "</div></div></section>") if rel else ""
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
     meta = [f'<span class="yr">{u["year"]} {p["year"][0 if L == "fa" else 1]}</span>'] + [f"<span>{t}</span>" for t in d["tags"]]
+    if vids:
+        meta.append(f'<a href="#videos">▶ {u["videos"]}</a>')
     body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], d["short"],
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
 <section class="block"><div class="wrap">

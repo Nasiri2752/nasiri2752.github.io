@@ -34,6 +34,7 @@
 
   /* آمار پخش ویدیوهای خود سایت */
   document.querySelectorAll('video[data-id]').forEach(function(v){
+    v.addEventListener('play', function(){ document.querySelectorAll('video[data-id]').forEach(function(other){ if(other !== v) other.pause(); }); });
     var sent = false;
     v.addEventListener('play', function(){ if(!sent){ sent = true; track('video_play', {label: v.getAttribute('data-id')}); } });
   });
