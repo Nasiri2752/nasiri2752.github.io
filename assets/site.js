@@ -155,3 +155,18 @@
     });
   }
 })();
+
+document.querySelectorAll('.rig-gallery').forEach(function(gallery){
+  var video = gallery.querySelector('video');
+  var buttons = gallery.querySelectorAll('.rig-options button');
+  buttons.forEach(function(button, index){
+    button.addEventListener('click', function(){
+      var motion = index === 1;
+      gallery.querySelector('.main').hidden = motion;
+      gallery.querySelector('.cap').hidden = video.hidden = !motion;
+      buttons.forEach(function(item){ item.setAttribute('aria-pressed', String(item === button)); });
+      if (motion) video.play().catch(function(){ /* Native controls remain available. */ });
+      else video.pause();
+    });
+  });
+});

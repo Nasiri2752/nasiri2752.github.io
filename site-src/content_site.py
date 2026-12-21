@@ -416,6 +416,8 @@ PROJECTS = [
    awards=["2nd Place, 26th Khwarizmi Youth Award", "Top Startup, Sharif Science and Technology Park", "Top Design, 4th Iran Industrial Design Festival"])),
 
  dict(slug="knee-prosthesis-test-rig", year=("۱۴۰۰", "2021"), date="2021",
+  motion=dict(file="knee-motion.mp4", poster="knee-motion.webp",
+              fa="حرکت هم‌زمان در پنج درجه‌ی آزادی", en="Simultaneous motion in five degrees of freedom"),
   imgs=[("p-knee.webp", 952, 1288, "", "")],
   videos=[
    dict(id='knee-test', file='v-knee-test.mp4', poster='v-knee-test.jpg', w=1920, h=1080, date='2026-12-18T13:50:20+03:30', duration='PT59S', language='fa', aparat='https://aparat.com/v/fuk0vk0',

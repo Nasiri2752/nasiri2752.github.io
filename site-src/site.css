@@ -511,3 +511,13 @@ html:has(.media-viewer[open]){overflow:hidden}
 .media-viewer .m-ext{font-size:16px}
 @media(max-width:540px){.media-viewer .m-actions{gap:10px}.media-viewer .m-more{font-size:12px}.media-detail.wrap{padding-inline:14px}}
 @media(max-height:480px){.media-viewer{width:90vw}.media-viewer .m-vid{max-height:calc(100dvh - 130px)}}
+
+.rig-gallery [hidden]{display:none}
+.rig-gallery video{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:var(--navy);border-radius:18px}
+.rig-options{display:flex;gap:10px;margin-top:12px}
+.rig-options button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;border-radius:12px;border:1px solid var(--line);background:white;color:var(--text);cursor:pointer;font:600 13px/1.5 Vazirmatn,system-ui,sans-serif}
+.rig-options img{width:34%;max-width:76px;aspect-ratio:16/10;object-fit:contain;border-radius:6px}
+.rig-options button:hover,.rig-options [aria-pressed=true]{border-color:var(--accent)}
+.rig-options [aria-pressed=true]{background:#fff6f0;color:var(--accent-d)}
+.rig-options span{color:var(--accent-d);font-size:11px}
+@media(max-width:480px){.rig-options button{gap:5px;font-size:12px}.rig-options img{width:30%}}

@@ -215,7 +215,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font_css}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{font_css}"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}">
+<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-2">
 </head>
 <body>
 """
@@ -273,7 +273,7 @@ def footer(L):
   © {yr} {NAME[L]} — {u["footer"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 18)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-2" defer></script>
 </body>
 </html>
 """
@@ -629,6 +629,18 @@ def build_project(p, i, L):
                 for im in p["imgs"]) + "</div>"
         capline = f'<div class="cap">{cap(p["imgs"][0])}</div>' if cap(p["imgs"][0]) else ""
         gal = f'<div class="pp-gal" data-lb>{main}{capline}{thumbs}</div>'
+        if p.get("motion"):
+            clip = p["motion"]
+            label = esc(clip[L])
+            photo, motion = ("نمای دستگاه", "حرکت") if L == "fa" else ("Full view", "In motion")
+            gal = (f'<div class="pp-gal rig-gallery" data-lb>{main}'
+                   f'<video hidden muted loop playsinline controls preload="none" aria-label="{label}" '
+                   f'poster="/{clip["poster"]}" src="/{clip["file"]}"></video>'
+                   f'<div class="rig-options" role="group" aria-label="{esc(d["title"])}">'
+                   f'<button type="button" aria-pressed="true"><img src="/{thumb(src)}" alt="">{photo}</button>'
+                   f'<button type="button" aria-pressed="false"><img src="/{clip["poster"]}" alt="">'
+                   f'<span aria-hidden="true">▶</span>{motion}</button></div>'
+                   f'<div class="cap" hidden>{label}</div></div>')
     else:
         gal = f'<div class="pp-ph">{svg(ICON["image"], 64)}<span>{u["no_photo"]}</span></div>'
     vids = ""
