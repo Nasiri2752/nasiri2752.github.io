@@ -215,7 +215,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font_css}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{font_css}"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{6 if path in (url("media", L), url("project", L, "knee-prosthesis-test-rig")) else 5 if path == "/en/" else 4 if path == url("index", L) else 2}">
+<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{7 if path in (url("index", L), url("project", L, "postal-sorting-robots")) else 6 if path in (url("media", L), url("project", L, "knee-prosthesis-test-rig")) else 2}">
 </head>
 <body>
 """
@@ -263,7 +263,7 @@ def contact_section(L):
 """
 
 
-def footer(L, motion=False, home=False):
+def footer(L, motion=False, featured=False):
     u = UI[L]
     yr = fa_num(jalali_year(TODAY)) if L == "fa" else str(TODAY.year)
     links = "".join(f'<a href="{url(p, L)}">{t}</a>' for p, t in u["nav"])
@@ -273,7 +273,7 @@ def footer(L, motion=False, home=False):
   © {yr} {NAME[L]} — {u["footer"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 18)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-{5 if home and L == "en" else 4 if home else 3 if motion else 2}" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-{7 if featured else 3 if motion else 2}" defer></script>
 </body>
 </html>
 """
@@ -452,6 +452,8 @@ def build_home(L):
     projs = "".join(project_card(p, L, "home") for p in PROJECTS[:6])
     meds = "".join(media_card(m, L) for m in MEDIA[:4])
     rig = next(p for p in PROJECTS if p["slug"] == "knee-prosthesis-test-rig")
+    sorter = next(p for p in PROJECTS if p["slug"] == "postal-sorting-robots")
+    tray = sorter["loops"][1]
     clip = rig["motion"]
     watch = presentation = ""
     if L == "en":
@@ -497,6 +499,18 @@ def build_home(L):
     </div>
     {presentation}<video muted loop playsinline controls preload="none" poster="/{clip["poster"]}" src="/{clip["file"]}" aria-label="{esc(clip[L])}"></video>
   </section>
+  <section class="rig-spotlight sorter-feature" aria-labelledby="sorter-heading">
+    <div class="rig-copy">
+      <span>{"پروژه‌ی منتخب" if L == "fa" else "Featured project"}</span>
+      <h2 id="sorter-heading">{sorter[L]["title"]}</h2>
+      <p>{"ربات با کج کردن سینی، مرسوله را در محل تعیین‌شده تخلیه می‌کند." if L == "fa" else "The robot tilts its tray to drop each parcel at its assigned destination."}</p>
+      <a class="btn btn-gold" data-project="{sorter["slug"]}" data-place="banner" href="{url("project", L, sorter["slug"])}">
+        {"مشاهده‌ی جزئیات پروژه" if L == "fa" else "View project details"}
+        <span aria-hidden="true">{"←" if L == "fa" else "→"}</span>
+      </a>
+    </div>
+    <video muted loop playsinline controls preload="none" poster="/{tray["poster"]}" src="/{tray["file"]}" aria-label="{esc(tray[L])}"></video>
+  </section>
 </div>
 <section class="block" id="intro" style="padding-top:20px"><div class="wrap narrow">
   {head_block(h["intro_kk"], h["intro_h"])}
@@ -530,7 +544,7 @@ def build_home(L):
 </div></section>
 """
     if L == "en": body = body.replace(" ←</a>", " →</a>")
-    write(path, head(L, h["title"], h["desc"], path, alt, nodes, og_type="profile") + nav(L, "index", alt) + body + contact_section(L) + footer(L, home=True))
+    write(path, head(L, h["title"], h["desc"], path, alt, nodes, og_type="profile") + nav(L, "index", alt) + body + contact_section(L) + footer(L, featured=True))
 
 
 def build_services(L):
@@ -622,6 +636,25 @@ def build_projects_index(L):
     write(path, head(L, s["title"], s["desc"], path, alt, nodes) + nav(L, "projects", alt) + body + contact_section(L) + footer(L))
 
 
+def motion_gallery(p, L):
+    panels, choices = [], []
+    for clip in p["loops"]:
+        label = esc(clip[L])
+        active = not panels
+        attrs = 'autoplay' if active else 'hidden preload="none"'
+        panels.append(f'<video {attrs} muted loop controls playsinline poster="/{clip["poster"]}" src="/{clip["file"]}" aria-label="{label}"></video>')
+        choices.append(f'<button type="button" aria-pressed="{str(active).lower()}" aria-label="{label}">'
+                       f'<img src="/{clip["poster"]}" alt=""><span aria-hidden="true">▶</span></button>')
+    for src, w, h, fa, en in p["imgs"]:
+        label = esc(fa if L == "fa" else en)
+        panels.append(f'<button hidden type="button" class="main" data-full="/{src}" data-alt="{label}" aria-label="{label}">'
+                      f'<img loading="lazy" src="/{src}" width="{w}" height="{h}" alt="{label}"></button>')
+        choices.append(f'<button type="button" aria-pressed="false" aria-label="{label}"><img src="/{thumb(src)}" alt=""></button>')
+    return (f'<div class="pp-gal motion-gallery" data-lb><div class="motion-stage">{"".join(panels)}</div>'
+            f'<div class="thumbs" role="group" aria-label="{esc(p[L]["title"])}">{"".join(choices)}</div>'
+            f'<div class="cap" aria-live="polite">{esc(p["loops"][0][L])}</div></div>')
+
+
 def build_project(p, i, L):
     d, u = p[L], UI[L]
     path, alt = url("project", L, p["slug"]), url("project", "en" if L == "fa" else "fa", p["slug"])
@@ -639,7 +672,9 @@ def build_project(p, i, L):
              {"@type": "WebPage", "@id": absu(path) + "#page", "url": absu(path), "name": title, "inLanguage": L, "mainEntity": {"@id": absu(path) + "#work"}},
              breadcrumbs(L, [(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], path)])]
     # گالری
-    if p["imgs"]:
+    if p.get("loops"):
+        gal = motion_gallery(p, L)
+    elif p["imgs"]:
         cap = lambda im: im[3] if L == "fa" else im[4]
         src, w, hgt = p["imgs"][0][:3]
         hidden = " hidden" if p.get("motion") else ""
@@ -734,7 +769,7 @@ def build_project(p, i, L):
   </div>
 </div></section>
 """
-    write(path, head(L, title, desc, path, alt, nodes, og_img=og, og_type="article") + nav(L, "projects", alt) + body + contact_section(L) + footer(L, motion=bool(p.get("motion"))))
+    write(path, head(L, title, desc, path, alt, nodes, og_img=og, og_type="article") + nav(L, "projects", alt) + body + contact_section(L) + footer(L, motion=bool(p.get("motion")), featured=bool(p.get("loops"))))
 
 
 def build_about(L):

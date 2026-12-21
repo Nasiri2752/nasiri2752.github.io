@@ -396,6 +396,8 @@ SKILLS = [
 # videos: کد ویدیوهای آپارات (بخش آخر aparat.com/v/xxxx) با عنوان؛ مثل: dict(aparat="xxxx", fa="…", en="…")
 PROJECTS = [
  dict(slug="postal-sorting-robots", year=("۱۳۹۹ تا ۱۴۰۴", "2021 – 2025"), date="2021",
+  loops=[dict(file="sorter-rotation.mp4", poster="sorter-rotation.webp", fa="نمای چرخشی ربات", en="Rotating view"),
+         dict(file="sorter-clean.mp4", poster="sorter-clean.webp", fa="باز و بسته شدن سینی ربات", en="Tilting tray in motion")],
   imgs=[("p-sorter-1.webp", 1344, 896, "نسل اول", "Generation 1"), ("p-sorter-2.webp", 1288, 924, "نسل دوم", "Generation 2"), ("p-sorter-3.webp", 1288, 952, "نسل سوم", "Generation 3")],
   videos=[],
   fa=dict(title="ربات‌های سورتر پستی", short="نخستین ربات سورتر پستی از این نوع در ایران؛ ۸۰ ربات در تهران و کرمانشاه و نسل سوم در تیراژ ۲۰۰ دستگاه.",
