@@ -215,7 +215,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font_css}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{font_css}"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{5 if path == "/en/" else 4 if path == url("index", L) else 2}">
+<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{6 if path in (url("media", L), url("project", L, "knee-prosthesis-test-rig")) else 5 if path == "/en/" else 4 if path == url("index", L) else 2}">
 </head>
 <body>
 """

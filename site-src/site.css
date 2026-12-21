@@ -543,3 +543,8 @@ html:has(.media-viewer[open]){overflow:hidden}
 .rig-copy .watch-talk{display:flex;width:fit-content}
 .rig-copy .watch-talk + a{background:transparent;color:white;padding:4px 0;margin-top:10px;font-size:14px}
 .rig-copy .watch-talk + a:hover{color:var(--accent2)}
+
+/* Keep the central headline on interview covers readable. */
+.m-card:is([data-id="amoozesh-interview"],[data-id="tv1-iran-emrooz"]) .m-pbtn{
+  inset:auto auto 4% 3%;margin:0;width:clamp(40px,5vw,52px);height:auto;aspect-ratio:1;
+}
