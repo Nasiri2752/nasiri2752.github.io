@@ -159,6 +159,19 @@
 document.querySelectorAll('.rig-gallery').forEach(function(gallery){
   var video = gallery.querySelector('video');
   var buttons = gallery.querySelectorAll('.rig-options button');
+  if ('IntersectionObserver' in window) {
+    video.autoplay = false;
+    var resume = true;
+    new IntersectionObserver(function(entries){
+      if (video.hidden) return;
+      if (entries[entries.length - 1].isIntersecting) {
+        if (resume) video.play().catch(function(){ /* Native controls remain available. */ });
+      } else {
+        resume = !video.paused || video.currentTime === 0;
+        video.pause();
+      }
+    }).observe(gallery);
+  }
   buttons.forEach(function(button, index){
     button.addEventListener('click', function(){
       var motion = index === 1;

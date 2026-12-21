@@ -263,7 +263,7 @@ def contact_section(L):
 """
 
 
-def footer(L):
+def footer(L, motion=False):
     u = UI[L]
     yr = fa_num(jalali_year(TODAY)) if L == "fa" else str(TODAY.year)
     links = "".join(f'<a href="{url(p, L)}">{t}</a>' for p, t in u["nav"])
@@ -273,7 +273,7 @@ def footer(L):
   © {yr} {NAME[L]} — {u["footer"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 18)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-2" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-{3 if motion else 2}" defer></script>
 </body>
 </html>
 """
@@ -619,7 +619,8 @@ def build_project(p, i, L):
     if p["imgs"]:
         cap = lambda im: im[3] if L == "fa" else im[4]
         src, w, hgt = p["imgs"][0][:3]
-        main = (f'<button type="button" class="main" data-full="/{src}" data-alt="{esc(cap(p["imgs"][0]) or d["title"])}" aria-label="{esc(d["title"])}">'
+        hidden = " hidden" if p.get("motion") else ""
+        main = (f'<button{hidden} type="button" class="main" data-full="/{src}" data-alt="{esc(cap(p["imgs"][0]) or d["title"])}" aria-label="{esc(d["title"])}">'
                 f'<img src="/{src}" alt="{esc(d["title"] + ((" — " + cap(p["imgs"][0])) if cap(p["imgs"][0]) else ""))}" width="{w}" height="{hgt}" fetchpriority="high"></button>')
         thumbs = ""
         if len(p["imgs"]) > 1:
@@ -634,13 +635,13 @@ def build_project(p, i, L):
             label = esc(clip[L])
             photo, motion = ("نمای دستگاه", "حرکت") if L == "fa" else ("Full view", "In motion")
             gal = (f'<div class="pp-gal rig-gallery" data-lb>{main}'
-                   f'<video hidden muted loop playsinline controls preload="none" aria-label="{label}" '
+                   f'<video autoplay muted loop playsinline controls aria-label="{label}" '
                    f'poster="/{clip["poster"]}" src="/{clip["file"]}"></video>'
                    f'<div class="rig-options" role="group" aria-label="{esc(d["title"])}">'
-                   f'<button type="button" aria-pressed="true"><img src="/{thumb(src)}" alt="">{photo}</button>'
-                   f'<button type="button" aria-pressed="false"><img src="/{clip["poster"]}" alt="">'
+                   f'<button type="button" aria-pressed="false"><img src="/{thumb(src)}" alt="">{photo}</button>'
+                   f'<button type="button" aria-pressed="true"><img src="/{clip["poster"]}" alt="">'
                    f'<span aria-hidden="true">▶</span>{motion}</button></div>'
-                   f'<div class="cap" hidden>{label}</div></div>')
+                   f'<div class="cap">{label}</div></div>')
     else:
         gal = f'<div class="pp-ph">{svg(ICON["image"], 64)}<span>{u["no_photo"]}</span></div>'
     vids = ""
@@ -709,7 +710,7 @@ def build_project(p, i, L):
   </div>
 </div></section>
 """
-    write(path, head(L, title, desc, path, alt, nodes, og_img=og, og_type="article") + nav(L, "projects", alt) + body + contact_section(L) + footer(L))
+    write(path, head(L, title, desc, path, alt, nodes, og_img=og, og_type="article") + nav(L, "projects", alt) + body + contact_section(L) + footer(L, motion=bool(p.get("motion"))))
 
 
 def build_about(L):
