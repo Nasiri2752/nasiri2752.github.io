@@ -183,3 +183,18 @@ document.querySelectorAll('.rig-gallery').forEach(function(gallery){
     });
   });
 });
+
+document.querySelectorAll('.rig-spotlight video').forEach(function(video){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var resume = true;
+  function play(){ video.play().catch(function(){ /* Native controls remain available. */ }); }
+  if (!('IntersectionObserver' in window)) return play();
+  new IntersectionObserver(function(entries){
+    if (entries[entries.length - 1].isIntersecting) {
+      if (resume) play();
+    } else {
+      resume = !video.paused || video.currentTime === 0;
+      video.pause();
+    }
+  }).observe(video);
+});

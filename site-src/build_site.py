@@ -215,7 +215,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font_css}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{font_css}"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-2">
+<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{4 if path == url("index", L) else 2}">
 </head>
 <body>
 """
@@ -263,7 +263,7 @@ def contact_section(L):
 """
 
 
-def footer(L, motion=False):
+def footer(L, motion=False, home=False):
     u = UI[L]
     yr = fa_num(jalali_year(TODAY)) if L == "fa" else str(TODAY.year)
     links = "".join(f'<a href="{url(p, L)}">{t}</a>' for p, t in u["nav"])
@@ -273,7 +273,7 @@ def footer(L, motion=False):
   © {yr} {NAME[L]} — {u["footer"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 18)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-{3 if motion else 2}" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-{4 if home else 3 if motion else 2}" defer></script>
 </body>
 </html>
 """
@@ -451,6 +451,8 @@ def build_home(L):
     hons = "".join(honor_card(x, L) for x in HONORS if x.get("top"))
     projs = "".join(project_card(p, L, "home") for p in PROJECTS[:6])
     meds = "".join(media_card(m, L) for m in MEDIA[:4])
+    rig = next(p for p in PROJECTS if p["slug"] == "knee-prosthesis-test-rig")
+    clip = rig["motion"]
     body = f"""<header class="hero" id="top">
   <div class="cover">
     <picture>
@@ -475,6 +477,20 @@ def build_home(L):
 </header>
 <section class="stats" aria-label="{'در یک نگاه' if L == 'fa' else 'At a glance'}"><div class="wrap">{stats}</div></section>
 
+<div class="wrap spotlight-wrap">
+  <section class="rig-spotlight" aria-labelledby="rig-heading">
+    <div class="rig-copy">
+      <span>{"پروژه‌ی منتخب" if L == "fa" else "Featured project"}</span>
+      <h2 id="rig-heading">{"دستگاه آزمون پروتز زانو" if L == "fa" else "Knee prosthesis test rig"}</h2>
+      <p>{"در این نما، دستگاه به‌طور هم‌زمان در پنج درجه‌ی آزادی حرکت می‌کند." if L == "fa" else "Watch the rig move in five degrees of freedom at once."}</p>
+      <a class="btn btn-gold" data-project="{rig["slug"]}" data-place="banner" href="{url("project", L, rig["slug"])}">
+        {"مشاهده‌ی جزئیات پروژه" if L == "fa" else "View project details"}
+        <span aria-hidden="true">{"←" if L == "fa" else "→"}</span>
+      </a>
+    </div>
+    <video muted loop playsinline controls preload="none" poster="/{clip["poster"]}" src="/{clip["file"]}" aria-label="{esc(clip[L])}"></video>
+  </section>
+</div>
 <section class="block" id="intro" style="padding-top:20px"><div class="wrap narrow">
   {head_block(h["intro_kk"], h["intro_h"])}
   <div class="reveal">{"".join(f"<p style='color:#3F454C;margin-bottom:16px'>{x}</p>" for x in h["intro"])}</div>
@@ -507,7 +523,7 @@ def build_home(L):
 </div></section>
 """
     if L == "en": body = body.replace(" ←</a>", " →</a>")
-    write(path, head(L, h["title"], h["desc"], path, alt, nodes, og_type="profile") + nav(L, "index", alt) + body + contact_section(L) + footer(L))
+    write(path, head(L, h["title"], h["desc"], path, alt, nodes, og_type="profile") + nav(L, "index", alt) + body + contact_section(L) + footer(L, home=True))
 
 
 def build_services(L):

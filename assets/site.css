@@ -521,3 +521,21 @@ html:has(.media-viewer[open]){overflow:hidden}
 .rig-options [aria-pressed=true]{background:#fff6f0;color:var(--accent-d)}
 .rig-options span{color:var(--accent-d);font-size:11px}
 @media(max-width:480px){.rig-options button{gap:5px;font-size:12px}.rig-options img{width:30%}}
+
+/* Homepage project spotlight */
+.spotlight-wrap{padding-block:32px 18px}
+.rig-spotlight{display:grid;grid-template-columns:44% 56%;align-items:center;border-radius:20px;overflow:hidden;background:linear-gradient(125deg,#30373d,var(--navy));color:#fff;box-shadow:0 12px 28px -18px #15181d66}
+.rig-spotlight video{display:block;width:100%;aspect-ratio:16/9;background:#151719}
+.rig-copy{padding:24px clamp(22px,3vw,40px)}
+.rig-copy>span{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--accent2)}
+.rig-copy>span::before{content:"";width:26px;height:2px;background:currentColor}
+.rig-copy h2{font-size:clamp(23px,2.45vw,30px);line-height:1.45;margin:10px 0}
+.rig-copy p{text-wrap:balance;font-size:15px;color:#e1e5e8;line-height:1.85}
+.rig-copy .btn{display:inline-flex;align-items:center;gap:16px;margin-top:20px;padding:10px 19px}
+.rig-copy .btn span{font:22px/1 system-ui}
+@media(max-width:820px){
+  .rig-spotlight{grid-template-columns:1fr}
+  .rig-spotlight video{grid-row:1}
+  .rig-copy{padding:20px}
+  .rig-copy .btn{margin-top:14px}
+}
