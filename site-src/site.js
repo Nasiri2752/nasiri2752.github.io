@@ -59,13 +59,46 @@
     });
   });
 
-  /* پخش ویدیوی آپارات داخل صفحه */
-  document.querySelectorAll('button.m-play[data-aparat]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var f = document.createElement('iframe');
-      f.src = 'https://www.aparat.com/video/video/embed/videohash/' + encodeURIComponent(b.getAttribute('data-aparat')) + '/vt/frame';
-      f.title = b.getAttribute('aria-label') || ''; f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', '');
-      b.parentNode.replaceChild(f, b);
+  // The poster remains a normal detail link without dialog support.
+  document.querySelectorAll('[data-watch]').forEach(function(link){
+    if (!window.HTMLDialogElement) return;
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',function(e){
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var card = link.closest('.m-card');
+      var dlg = document.createElement('dialog');
+      dlg.className = 'media-viewer';
+      dlg.setAttribute('aria-labelledby','watch-title');
+      dlg.innerHTML = '<header><h2 id="watch-title"></h2><button type="button" autofocus>×</button></header><div class="m-vid"></div>';
+      var title = card.querySelector('h3').textContent;
+      dlg.querySelector('h2').textContent = title;
+      var close = dlg.querySelector('button');
+      close.setAttribute('aria-label',T.close);
+      close.onclick = function(){ dlg.close(); };
+      dlg.onclick = function(ev){ if (ev.target === dlg) dlg.close(); };
+      dlg.onclose = function(){ dlg.remove(); link.focus({preventScroll:true}); };
+      var stage = dlg.querySelector('.m-vid');
+      var actions = card.querySelector('.m-actions').cloneNode(true);
+      if (link.dataset.embed) {
+        var frame = document.createElement('iframe');
+        frame.title = title;
+        frame.allow = 'autoplay; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        frame.src = link.dataset.embed + '?autoplay=true';
+        stage.appendChild(frame);
+      } else {
+        var source = actions.querySelector('.m-more').cloneNode(true);
+        source.className = 'm-play';
+        var badge = document.createElement('span');
+        badge.className = 'm-ext';
+        badge.textContent = source.textContent;
+        source.replaceChildren(link.querySelector('img').cloneNode(),badge);
+        stage.appendChild(source);
+      }
+      dlg.appendChild(actions);
+      document.body.appendChild(dlg);
+      dlg.showModal();
     });
   });
 

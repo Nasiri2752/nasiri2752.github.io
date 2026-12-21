@@ -142,8 +142,8 @@ def scholarly():
 
 
 def media_url(m):
-    if m.get("tw"): return "https://telewebion.net/episode/" + m["tw"]
     if m.get("aparat"): return "https://www.aparat.com/v/" + m["aparat"]
+    if m.get("tw"): return "https://telewebion.net/episode/" + m["tw"]
     return m["url"]
 
 
@@ -313,7 +313,7 @@ def head_block(kk, h, p=""):
 def thumb(g): return re.sub(r"\.(\w+)$", r"-t.\1", g)
 
 
-def media_card(m, L):
+def media_card(m, L, detail=False):
     u = UI[L]
     t = lambda k: m.get(k + "_" + L) or m.get(k + "_fa") or m.get(k + "_en") or ""
     title = t("title")
@@ -328,21 +328,63 @@ def media_card(m, L):
             f'<button type="button" data-full="/{g}" data-alt="{esc(title)}" aria-label="{esc(u["photo"])}{fa_num(i + 1) if L == "fa" else i + 1}">'
             f'<img src="/{thumb(g)}" alt="" loading="lazy"></button>' for i, g in enumerate(m["gallery"]))
         gal = f'<div class="m-gal" data-lb><div class="m-gal-h">{u["gallery"]} ({cnt})</div><div class="m-gal-g">{btns}</div></div>'
+    video = m.get("aparat") or m.get("tw")
+    path = url("media/" + m["id"], L)
+    links = []
+    def external(href, label):
+        return f'<a class="m-more" href="{esc(href)}" target="_blank" rel="noopener">{label}</a>'
+    if not detail:
+        label = "صفحه‌ی کامل" if L == "fa" else "Full page"
+        links.append(f'<a class="m-detail" href="{path}">{label}</a>')
     if m.get("tw"):
-        page = media_url(m)
-        top = (f'<div class="m-vid"><a class="m-play" href="{page}" target="_blank" rel="noopener" aria-label="{esc(u["watch_tw"] + " " + title)}">'
-               f'{poster}<span class="m-pbtn"></span><span class="m-ext">{u["watch_tw"]}</span></a></div>')
-        h3 = f"<h3>{title}</h3>"
-    elif m.get("aparat"):
-        top = (f'<div class="m-vid"><button type="button" class="m-play" data-aparat="{esc(m["aparat"])}" aria-label="{esc(u["play"] + title)}">'
-               f'{poster}<span class="m-pbtn"></span></button></div>')
-        h3 = f"<h3>{title}</h3>"
+        links.append(external("https://telewebion.net/episode/" + m["tw"], u["watch_tw"]))
+    if m.get("aparat"):
+        links.append(external(media_url(m), "تماشا در آپارات ↗" if L == "fa" else "Watch on Aparat ↗"))
+    if not video:
+        links.append(external(m["url"], t("cta") or u["read"]))
+    if more:
+        links.append(more)
+    title_link = f'<h3><a class="m-title" href="{path}">{title}</a></h3>'
+    if detail:
+        if m.get("aparat"):
+            player = (f'<iframe src="{esc(media_ld(m,L)["embedUrl"])}" title="{esc(title)}" '
+                      'allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>')
+        elif video:
+            player = (f'<a class="m-play" href="{esc(media_url(m))}" target="_blank" rel="noopener">'
+                      f'{poster}<span class="m-pbtn"></span><span class="m-ext">{u["watch_tw"]}</span></a>')
+        else:
+            player = f'<a class="m-play" href="{esc(m["url"])}" target="_blank" rel="noopener">{poster}</a>'
+        title_link = ""
+        meta = ""
+        if t("body"):
+            desc += f'<div class="m-story">{t("body")}</div>'
+        for project in PROJECTS:
+            if project["slug"] in m.get("projects", []):
+                links.append(f'<a class="m-more" href="{url("project",L,project["slug"])}">{project[L]["title"]}</a>')
+    elif video:
+        embed = f' data-embed="{esc(media_ld(m,L)["embedUrl"])}"' if m.get("aparat") else ""
+        player = (f'<a class="m-play" href="{path}" data-watch{embed} aria-label="{esc(u["play"] + title)}">'
+                  f'{poster}<span class="m-pbtn"></span></a>')
     else:
-        cta = t("cta") or u["read"]
-        top = (f'<div class="m-vid"><a class="m-play" href="{esc(m["url"])}" target="_blank" rel="noopener" aria-label="{esc(title)}">'
-               f'{poster}<span class="m-ext">{cta}</span></a></div>') if poster else ""
-        h3 = f'<h3><a class="m-title" href="{esc(m["url"])}" target="_blank" rel="noopener">{title}</a></h3>'
-    return f'<article class="m-card" data-id="{esc(m["id"])}">{top}<div class="m-bd">{h3}{meta}{desc}{more}{gal}</div></article>'
+        player = f'<a class="m-play" href="{path}">{poster}</a>'
+    top = f'<div class="m-vid">{player}</div>'
+    actions = '<div class="m-actions">' + "".join(links) + '</div>'
+    return (f'<article class="m-card" data-id="{esc(m["id"])}">{top}'
+            f'<div class="m-bd">{title_link}{meta}{desc}{actions}{gal}</div></article>')
+
+
+def build_media_detail(m, L):
+    key = "media/" + m["id"]
+    path, alt = url(key, L), url(key, "en" if L == "fa" else "fa")
+    title, desc = m["title_" + L], m["desc_" + L]
+    parent = MEDIA_PAGE[L]["h1"]
+    crumbs = [(UI[L]["home"], url("index", L)), (parent, url("media", L)), (title, path)]
+    nodes = [person_ref(L), media_ld(m,L), breadcrumbs(L, crumbs)]
+    meta = " · ".join([m["source_" + L], m["date_" + L]])
+    body = (f'<main class="media-detail wrap"><a class="m-more" href="{url("media",L)}">{parent}</a>'
+            f'<h1>{title}</h1><div class="m-meta">{meta}</div>{media_card(m,L,True)}</main>')
+    write(path, head(L, plain(title), plain(desc), path, alt, nodes, og_img="/" + m["poster"])
+          + nav(L, "media", alt) + body + contact_section(L) + footer(L))
 
 
 def project_card(p, L, place="page"):
@@ -836,6 +878,7 @@ if __name__ == "__main__":
     build_og_images()
     for L in LANGS:
         build_home(L); build_services(L); build_prototyping(L); build_projects_index(L); build_about(L); build_media(L)
+        for m in MEDIA: build_media_detail(m, L)
         for i, p in enumerate(PROJECTS): build_project(p, i, L)
     build_extras()
     check()

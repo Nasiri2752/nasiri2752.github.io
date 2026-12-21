@@ -1,7 +1,9 @@
 /* فهرست رسانه‌ها — منبع داده‌ی صفحه‌ی رسانه، صفحه‌ی اصلی و صفحه‌ی پروژه‌ها (فارسی و انگلیسی).
+   توضیحات تکمیلی اختیاری صفحه‌ی مستقل: body_fa و body_en (پاراگراف‌های HTML)
    بعد از هر تغییر: python3 site-src/build_site.py
    ویدیوی تلوبیون:  tw: "0x…"        (بخش آخر لینک telewebion.net/episode/0x…)
    ویدیوی آپارات:   aparat: "xxxx"    (بخش آخر لینک aparat.com/v/xxxx)
+   با درج هر دو شناسه، آپارات داخل کارت پخش می‌شود و لینک تلوبیون زیر توضیحات می‌ماند.
    poster: نام فایل فریم انتخابی که قبل از پخش نمایش داده می‌شود
    خبر متنی:        url: "https://…"
    فیلدهای متنی: title_fa/en ، source_fa/en ، date_fa/en ، desc_fa/en ، more_url + more_fa/en (اختیاری)
@@ -171,6 +173,7 @@ window.MEDIA = [
    "knee-prosthesis-test-rig"
   ],
   "tw": "0x5cc2d6f",
+  "aparat": "rxzaku4",
   "poster": "media-ch1.jpg",
   "title_fa": "گفت‌وگو در برنامه‌ی «ایران امروز»",
   "title_en": "Interview on “Iran Emrooz”",
