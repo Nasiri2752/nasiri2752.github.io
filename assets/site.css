@@ -539,3 +539,7 @@ html:has(.media-viewer[open]){overflow:hidden}
   .rig-copy{padding:20px}
   .rig-copy .btn{margin-top:14px}
 }
+.rig-spotlight video[hidden]{display:none}
+.rig-copy .watch-talk{display:flex;width:fit-content}
+.rig-copy .watch-talk + a{background:transparent;color:white;padding:4px 0;margin-top:10px;font-size:14px}
+.rig-copy .watch-talk + a:hover{color:var(--accent2)}

@@ -184,10 +184,24 @@ document.querySelectorAll('.rig-gallery').forEach(function(gallery){
   });
 });
 
-document.querySelectorAll('.rig-spotlight video').forEach(function(video){
+document.querySelectorAll('.rig-spotlight video[loop]').forEach(function(video){
+  var banner = video.closest('.rig-spotlight');
+  var watch = banner.querySelector('.watch-talk');
+  if (watch) {
+    watch.addEventListener('click', function(event){
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var talk = banner.querySelector('#english-talk');
+      video.pause();
+      video.hidden = true;
+      talk.hidden = false;
+      talk.focus({preventScroll:true});
+      talk.play().catch(function(){ /* Native controls remain available. */ });
+    });
+  }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var resume = true;
-  function play(){ video.play().catch(function(){ /* Native controls remain available. */ }); }
+  function play(){ if (!video.hidden) video.play().catch(function(){ /* Native controls remain available. */ }); }
   if (!('IntersectionObserver' in window)) return play();
   new IntersectionObserver(function(entries){
     if (entries[entries.length - 1].isIntersecting) {

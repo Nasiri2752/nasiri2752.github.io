@@ -215,7 +215,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font_css}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{font_css}"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{4 if path == url("index", L) else 2}">
+<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{5 if path == "/en/" else 4 if path == url("index", L) else 2}">
 </head>
 <body>
 """
@@ -273,7 +273,7 @@ def footer(L, motion=False, home=False):
   © {yr} {NAME[L]} — {u["footer"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 18)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-{4 if home else 3 if motion else 2}" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-{5 if home and L == "en" else 4 if home else 3 if motion else 2}" defer></script>
 </body>
 </html>
 """
@@ -453,6 +453,13 @@ def build_home(L):
     meds = "".join(media_card(m, L) for m in MEDIA[:4])
     rig = next(p for p in PROJECTS if p["slug"] == "knee-prosthesis-test-rig")
     clip = rig["motion"]
+    watch = presentation = ""
+    if L == "en":
+        talk = next(v for v in rig["videos"] if v["language"] == "en")
+        watch = (f'<a class="btn btn-gold watch-talk" href="/{talk["file"]}" aria-controls="english-talk">'
+                 '▶ Watch in English · 4:14</a>')
+        presentation = (f'<video id="english-talk" hidden controls playsinline preload="none" '
+                        f'poster="/{talk["poster"]}" src="/{talk["file"]}" aria-label="{esc(talk["en"])}"></video>')
     body = f"""<header class="hero" id="top">
   <div class="cover">
     <picture>
@@ -482,13 +489,13 @@ def build_home(L):
     <div class="rig-copy">
       <span>{"پروژه‌ی منتخب" if L == "fa" else "Featured project"}</span>
       <h2 id="rig-heading">{"دستگاه آزمون پروتز زانو" if L == "fa" else "Knee prosthesis test rig"}</h2>
-      <p>{"در این نما، دستگاه به‌طور هم‌زمان در پنج درجه‌ی آزادی حرکت می‌کند." if L == "fa" else "Watch the rig move in five degrees of freedom at once."}</p>
-      <a class="btn btn-gold" data-project="{rig["slug"]}" data-place="banner" href="{url("project", L, rig["slug"])}">
+      <p>{"در این نما، دستگاه به‌طور هم‌زمان در پنج درجه‌ی آزادی حرکت می‌کند." if L == "fa" else "I explain how I designed and calibrated this rig to test knee implants."}</p>
+      {watch}<a class="btn btn-gold" data-project="{rig["slug"]}" data-place="banner" href="{url("project", L, rig["slug"])}">
         {"مشاهده‌ی جزئیات پروژه" if L == "fa" else "View project details"}
         <span aria-hidden="true">{"←" if L == "fa" else "→"}</span>
       </a>
     </div>
-    <video muted loop playsinline controls preload="none" poster="/{clip["poster"]}" src="/{clip["file"]}" aria-label="{esc(clip[L])}"></video>
+    {presentation}<video muted loop playsinline controls preload="none" poster="/{clip["poster"]}" src="/{clip["file"]}" aria-label="{esc(clip[L])}"></video>
   </section>
 </div>
 <section class="block" id="intro" style="padding-top:20px"><div class="wrap narrow">
@@ -701,7 +708,8 @@ def build_project(p, i, L):
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
     meta = [f'<span class="yr">{u["year"]} {p["year"][0 if L == "fa" else 1]}</span>'] + [f"<span>{t}</span>" for t in d["tags"]]
     if vids:
-        meta.append(f'<a href="#videos">▶ {u["videos"]}</a>')
+        video_label = "Watch in English" if L == "en" and videos[0].get("language") == "en" else u["videos"]
+        meta.append(f'<a href="#videos">▶ {video_label}</a>')
     body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], d["short"],
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
 <section class="block"><div class="wrap">
