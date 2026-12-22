@@ -650,7 +650,7 @@ def motion_gallery(p, L):
         panels.append(f'<button hidden type="button" class="main" data-full="/{src}" data-alt="{label}" aria-label="{label}">'
                       f'<img loading="lazy" src="/{src}" width="{w}" height="{h}" alt="{label}"></button>')
         choices.append(f'<button type="button" aria-pressed="false" aria-label="{label}"><img src="/{thumb(src)}" alt=""></button>')
-    return (f'<div class="pp-gal motion-gallery" data-lb><div class="motion-stage">{"".join(panels)}</div>'
+    return (f'<div class="pp-gal motion-gallery" data-project-gallery="{p['slug']}" data-lb><div class="motion-stage">{"".join(panels)}</div>'
             f'<div class="thumbs" role="group" aria-label="{esc(p[L]["title"])}">{"".join(choices)}</div>'
             f'<div class="cap" aria-live="polite">{esc(p["loops"][0][L])}</div></div>')
 

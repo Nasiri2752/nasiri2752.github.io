@@ -529,6 +529,7 @@ PROJECTS = [
           ("Path testing", "Mobile app: circles, squares and more"), ("Auto-charging", "Leaves the station, runs its mission, then returns and docks to charge on its own"), ("Target use", "Load-carrying, person-following service robot on rough terrain")], awards=[])),
 
  dict(slug="cnc-kettle-spinning", year=("۱۳۹۸ تا ۱۳۹۹", "2019 – 2020"), date="2019",
+  loops=[{"file": "kettle-motion.mp4", "poster": "kettle-motion.webp", "fa": "شکل‌دهی چرخشی بدنه‌ی کتری با دستگاه CNC · نمایش سریع", "en": "CNC spinning of a kettle body · Sped up"}],
   imgs=[("p-kettle-1.webp", 693, 520, "نمونه‌های شکل‌گرفته در کارگاه", "Kettle bodies formed in the workshop"),
         ("p-kettle-2.webp", 693, 520, "آزمون مسیرها روی قطعه‌ی واقعی", "Testing the toolpaths on a real part"),
         ("p-kettle-3.webp", 693, 520, "طراحی مسیرهای مرحله‌ای در SolidCAM", "Step-by-step toolpaths in SolidCAM")],
