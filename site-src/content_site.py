@@ -96,7 +96,7 @@ HOME = {
 # ---------------------------------------------------------------- خدمات
 SERVICES_PAGE = {
  "fa": dict(
-  title="خدمات و همکاری | حسن نصیری خونساری — طراحی ماشین، ربات و تولید قطعات",
+  title="طراحی ماشین‌آلات صنعتی و نمونه‌سازی مکانیکی | حسن نصیری خونساری",
   desc="طراحی و ساخت ماشین‌آلات سفارشی، ربات‌های متحرک گروهی و خدماتی، تولید تیراژی قطعات با کنترل کیفیت، اتوماسیون و PLC، تجهیزات آزمون و مشاوره‌ی مسیر شغلی و جشنواره‌ها.",
   kk="خدمات و همکاری", h1="طراحی ماشین‌آلات، نمونه‌سازی و تولید قطعات صنعتی",
   lead="برای طراحی یا بازطراحی یک دستگاه، نمونه‌سازی و تولید تیراژی، روی کارکرد مورد انتظار و محدودیت‌های ساخت توافق می‌کنیم. دامنه‌ی همکاری می‌تواند از بررسی فنی و نقشه‌ی ساخت تا پیگیری ساخت، کنترل کیفیت و راه‌اندازی باشد.",
@@ -112,7 +112,7 @@ SERVICES_PAGE = {
   faq_h="سؤال‌های رایج",
  ),
  "en": dict(
-  title="Services | Hassan Nasiri Khonsari — Machine Design, Robotics & Parts Production",
+  title="Machine Design & Industrial Prototyping | Hassan Nasiri Khonsari",
   desc="Custom machinery design and build, multi-robot mobile fleets and service robots, quality-controlled batch production of parts, automation and PLC, test rigs, and consulting on engineering careers and award applications.",
   kk="Services", h1="Custom Machinery, Industrial Prototyping and Batch Production",
   lead="For a new machine, a redesign, a prototype or a batch of industrial parts, we agree on the expected performance and manufacturing constraints. The scope can cover technical review and drawings through fabrication follow-up, quality control and commissioning.",

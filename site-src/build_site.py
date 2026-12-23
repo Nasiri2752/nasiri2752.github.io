@@ -571,6 +571,11 @@ def build_services(L):
   </div>
   {head_block(s["kk"], s["svc_h"])}
   <div class="svc-grid">{svcs}</div>
+  <div class="pp-cta" style="margin-top:24px"><div>
+    <h2>{"برای برآورد هزینه‌ی طراحی یا ساخت چه بفرستید؟" if L == "fa" else "What do I need to estimate your project?"}</h2>
+    <p>{"برای طراحی دستگاه، عملکرد مورد انتظار، ظرفیت و محدودیت فضا را بنویسید. برای تولید قطعات، جنس، تعداد، تلرانس‌های مهم و موعد تحویل را مشخص کنید. اگر نقشه یا عکس دارید، آن را با ایمیل بفرستید." if L == "fa" else "For machine design, describe the task, throughput and available space. For production, specify material, quantity, critical tolerances and delivery date. Email any drawings or photos you have."}</p></div>
+    <a class="btn btn-gold" href="mailto:{EMAIL}">{"ارسال مشخصات با ایمیل" if L == "fa" else "Email project details"}</a>
+  </div>
 </div></section>
 <section class="block" id="consulting"><div class="wrap">
   {head_block(s["kk"], s["cons_h"], s["cons_p"])}
