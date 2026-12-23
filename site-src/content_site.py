@@ -563,7 +563,8 @@ PROJECTS = [
 
  dict(slug="dmd-powder-feeder", year=("۱۳۹۸", "2019"), date="2019",
   photo_first=True,
-  loops=[{"file": "dmd-motion.mp4", "poster": "dmd-motion.webp", "fa": "تنظیم سرعت و عملکرد سامانه‌ی تغذیه‌ی پودر DMD", "en": "Setting the speed and operating the DMD powder feeder"},
+  loops=[{"file": "dmd-motion.mp4", "poster": "dmd-motion.webp", "fa": "تنظیم سرعت و عملکرد سامانه‌ی تغذیه‌ی پودر DMD", "en": "Setting the speed and operating the DMD powder feeder"}],
+  process_videos=[
             {"file": "dmd-process.mp4", "poster": "dmd-process.webp", "fa": "پویانمایی آموزشی مراحل لایه‌نشانی مستقیم فلز با لیزر", "en": "Animation showing how direct metal deposition works"},
             {"file": "dmd-cladding.mp4", "poster": "dmd-cladding.webp", "fa": "نمونه‌ی آموزشی تعمیر قطعات با روکش‌کاری لیزری از شرکت Laser Cladding Singapore", "en": "Component repair by laser cladding — demonstration by Laser Cladding Singapore"}],
   imgs=[("p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder"), ("dmd-deposition-v1.0.gif", 636, 288, "جریان پودر در فرایند رسوب‌دهی مستقیم فلز", "Powder flow during direct metal deposition")], videos=[],

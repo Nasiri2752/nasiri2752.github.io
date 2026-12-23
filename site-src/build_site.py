@@ -739,6 +739,16 @@ def build_project(p, i, L):
     else:
         gal = f'<div class="pp-ph">{svg(ICON["image"], 64)}<span>{u["no_photo"]}</span></div>'
     vids = ""
+    if p.get("process_videos"):
+        heading = "لایه‌نشانی با لیزر چگونه انجام می‌شود؟" if L == "fa" else "How does laser deposition work?"
+        cards = []
+        for clip in p["process_videos"]:
+            title = esc(clip[L])
+            player = (f'<video controls playsinline preload="none" aria-label="{title}" poster="/{clip["poster"]}">'
+                      f'<source src="/{clip["file"]}" type="video/mp4"></video>')
+            cards.append(f'<div class="vid-item"><div class="vid">{player}</div><div class="vid-t">{title}</div></div>')
+        vids = (f'<section id="videos" class="block soft"><div class="wrap">{head_block(u["videos"], heading)}<div class="vid-grid">'
+                + "".join(cards) + "</div></div></section>")
     if p.get("videos"):
         videos = sorted(p["videos"], key=lambda v: v.get("language") != L)
         def vid_html(v):
@@ -779,7 +789,7 @@ def build_project(p, i, L):
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
     meta = [f'<span class="yr">{u["year"]} {p["year"][0 if L == "fa" else 1]}</span>'] + [f"<span>{t}</span>" for t in d["tags"]]
     if vids:
-        video_label = "Watch in English" if L == "en" and videos[0].get("language") == "en" else u["videos"]
+        video_label = "Watch in English" if L == "en" and p.get("videos") and videos[0].get("language") == "en" else u["videos"]
         meta.append(f'<a href="#videos">▶ {video_label}</a>')
     body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], d["short"],
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
