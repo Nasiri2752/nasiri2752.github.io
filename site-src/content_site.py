@@ -562,6 +562,7 @@ PROJECTS = [
    awards=[])),
 
  dict(slug="dmd-powder-feeder", year=("۱۳۹۸", "2019"), date="2019",
+  photo_first=True,
   loops=[{"file": "dmd-motion.mp4", "poster": "dmd-motion.webp", "fa": "تنظیم سرعت و عملکرد سامانه‌ی تغذیه‌ی پودر DMD", "en": "Setting the speed and operating the DMD powder feeder"}],
   imgs=[("p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder")], videos=[],
   fa=dict(title="سامانه‌ی تغذیه‌ی پودر DMD", short="تغذیه‌کننده‌ی پودر برای لایه‌نشانی مستقیم فلز با لیزر؛ نرخ ۱ تا ۱۰۰ گرم بر دقیقه.",
