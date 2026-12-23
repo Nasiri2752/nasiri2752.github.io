@@ -175,7 +175,7 @@ GA = f"""<!-- Google tag (gtag.js) -->
 </script>"""
 
 
-def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type="website"):
+def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type="website", extra=""):
     fa_p = path if L == "fa" else alt_path
     en_p = alt_path if L == "fa" else path
     font_css = "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
@@ -216,7 +216,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="stylesheet" href="{font_css}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{font_css}"></noscript>
 <link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{7 if path in (url("index", L), url("project", L, "postal-sorting-robots")) else 6 if path in (url("media", L), url("project", L, "knee-prosthesis-test-rig")) else 2}">
-</head>
+{extra}</head>
 <body>
 """
 
@@ -664,6 +664,33 @@ def motion_gallery(p, L):
             f'<div class="cap" aria-live="polite">{caption}</div></div>')
 
 
+def project_documents(slug, lang):
+    doc = PROJECT_DOCUMENTS.get(slug)
+    if not doc:
+        return ""
+    fa = lang == "fa"
+    heading = "کاتالوگ و اطلاعات فنی" if fa else "Catalogue & technical data"
+    labels = {"fa": "دانلود فارسی", "en": "دانلود انگلیسی"} if fa else {"en": "English PDF", "fa": "Persian PDF"}
+    links = []
+    for code, label in labels.items():
+        if code not in doc["files"]:
+            continue
+        file = doc["files"][code]
+        size = os.path.getsize(os.path.join(ROOT, "downloads", file)) / 1048576
+        amount = f"{size:.1f}".translate(str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")) if fa else f"{size:.1f}"
+        unit = "مگابایت" if fa else "MB"
+        links.append(f'<a href="/downloads/{html.escape(file)}" download type="application/pdf" hreflang="{code}">'
+                     f'<span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{label}</span>'
+                     f'<small>{amount} {unit}</small></a>')
+    return f"""
+      <section id="catalogue" class="product-docs" aria-labelledby="docs-title">
+        <img src="/downloads/{html.escape(doc["covers"][lang])}" alt="" width="90" height="127" loading="lazy">
+        <div><h2 id="docs-title">{heading}</h2><bdi>{html.escape(doc["models"])}</bdi>
+          <div class="doc-links">{''.join(links)}</div>
+        </div>
+      </section>"""
+
+
 def build_project(p, i, L):
     d, u = p[L], UI[L]
     path, alt = url("project", L, p["slug"]), url("project", "en" if L == "fa" else "fa", p["slug"])
@@ -758,7 +785,7 @@ def build_project(p, i, L):
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
 <section class="block"><div class="wrap">
   <div class="pp">
-    <div class="reveal">{gal}</div>
+    <div class="reveal">{gal}{project_documents(p["slug"], L)}</div>
     <div class="pp-txt reveal">
       {"".join(f"<p>{md(x)}</p>" for x in d["desc"])}
       <div class="pp-box"><h2>{u["my_role"]}</h2><p>{d["role"]}</p></div>
@@ -778,7 +805,7 @@ def build_project(p, i, L):
   </div>
 </div></section>
 """
-    write(path, head(L, title, desc, path, alt, nodes, og_img=og, og_type="article") + nav(L, "projects", alt) + body + contact_section(L) + footer(L, motion=bool(p.get("motion")), featured=bool(p.get("loops"))))
+    write(path, head(L, title, desc, path, alt, nodes, og_img=og, og_type="article", extra='<link rel="stylesheet" href="/assets/product-docs-v1.0.css">' if p["slug"] in PROJECT_DOCUMENTS else "") + nav(L, "projects", alt) + body + contact_section(L) + footer(L, motion=bool(p.get("motion")), featured=bool(p.get("loops"))))
 
 
 def build_about(L):

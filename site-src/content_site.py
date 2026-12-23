@@ -620,3 +620,12 @@ CONTACT = {
             links=[("email", "mailto:" + EMAIL, EMAIL), ("phone", "tel:" + PHONE, PHONE_EN), ("linkedin", LINKEDIN, "LinkedIn"),
                    ("telegram", TELEGRAM, "Telegram"), ("bale", BALE, "Bale"), ("instagram", INSTAGRAM, "Instagram")]),
 }
+
+
+PROJECT_DOCUMENTS = {
+    "dmd-powder-feeder": {
+        "models": "PSM100 / PSM200",
+        "files": {lang: f"Enteha-PSM-Catalogue-{lang}-v4.0.pdf" for lang in ("fa", "en")},
+        "covers": {lang: f"Enteha-PSM-Catalogue-{lang}-v4.0.jpg" for lang in ("fa", "en")},
+    },
+}
