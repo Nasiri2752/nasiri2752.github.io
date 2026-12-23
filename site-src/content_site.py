@@ -564,7 +564,7 @@ PROJECTS = [
  dict(slug="dmd-powder-feeder", year=("۱۳۹۸", "2019"), date="2019",
   photo_first=True,
   loops=[{"file": "dmd-motion.mp4", "poster": "dmd-motion.webp", "fa": "تنظیم سرعت و عملکرد سامانه‌ی تغذیه‌ی پودر DMD", "en": "Setting the speed and operating the DMD powder feeder"}],
-  imgs=[("p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder")], videos=[],
+  imgs=[("p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder"), ("dmd-deposition-v1.0.gif", 636, 288, "جریان پودر در فرایند رسوب‌دهی مستقیم فلز", "Powder flow during direct metal deposition")], videos=[],
   fa=dict(title="سامانه‌ی تغذیه‌ی پودر DMD", short="تغذیه‌کننده‌ی پودر برای لایه‌نشانی مستقیم فلز با لیزر؛ نرخ ۱ تا ۱۰۰ گرم بر دقیقه.",
    tags=["ساخت افزایشی فلز", "کنترل", "الکترونیک"],
    desc=["تغذیه‌کننده‌ی پودر برای فرآیند لایه‌نشانی مستقیم فلز با لیزر (DMD)؛ نرخ تغذیه در بازه‌ی ۱ تا ۱۰۰ گرم بر دقیقه کنترل می‌شود.",
