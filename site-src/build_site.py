@@ -390,7 +390,7 @@ def build_media_detail(m, L):
 def project_card(p, L, place="page"):
     d = p[L]
     if p["imgs"]:
-        src, w, h = p["imgs"][0][:3]
+        src, w, h = p.get("card_image") or p["imgs"][0][:3]
         img = f'<div class="pimg"><img src="/{src}" alt="{esc(d["title"])}" loading="lazy" width="{w}" height="{h}"></div>'
     else:
         img = f'<div class="pimg ph">{svg(ICON["robot"], 56)}</div>'
