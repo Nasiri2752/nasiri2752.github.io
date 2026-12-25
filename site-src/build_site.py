@@ -215,10 +215,30 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{font_css}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{font_css}"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{7 if path in (url("index", L), url("project", L, "postal-sorting-robots")) else 6 if path in (url("media", L), url("project", L, "knee-prosthesis-test-rig")) else 2}">
+<link rel="stylesheet" href="/assets/site.css?v={TODAY.strftime('%Y%m%d')}-{7 if path in (url("index", L), url("project", L, "postal-sorting-robots")) else 6 if path in (url("media", L), url("project", L, "knee-prosthesis-test-rig")) else 2}-dock1">
 {extra}</head>
 <body>
 """
+
+
+def mobile_dock(L, active):
+    items = [
+        ("index", ("خانه", "Home"), '<path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>'),
+        ("services", ("خدمات", "Services"),
+         '<path d="M21 6.5 17 10l-3-3 3.5-4A6 6 0 0 0 10 10.5l-7 7a2.5 2.5 0 0 0 3.5 3.5l7-7A6 6 0 0 0 21 6.5Z"/>'),
+        ("projects", ("پروژه‌ها", "Projects"),
+         '<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/>'),
+        ("media", ("رسانه", "Media"),
+         '<rect x="2" y="6" width="20" height="14" rx="3"/><path d="m8 2 4 4 4-4M7 20v2m10-2v2"/><path fill="currentColor" stroke="none" d="M10 9.5v7l6-3.5Z"/>'),
+        ("about", ("درباره من", "About"), '<circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>'),
+    ]
+    i = 0 if L == "fa" else 1
+    label = ("دسترسی سریع", "Quick links")[i]
+    links = []
+    for key, names, icon in items:
+        state = ' aria-current="location"' if key == active else ""
+        links.append(f'<a href="{url(key,L)}"{state}><span>{svg(icon,22)}</span>{names[i]}</a>')
+    return f'<div role="navigation" aria-label="{label}" class="mobile-dock">{"".join(links)}</div>'
 
 
 def nav(L, active, alt_path):
@@ -234,6 +254,7 @@ def nav(L, active, alt_path):
     <a href="tel:{PHONE}" class="nav-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 18)}</a>
   </div>
 </div></nav>
+{mobile_dock(L, active)}
 <main>
 """
 
@@ -690,7 +711,7 @@ def project_documents(slug, lang):
     return f"""
       <section id="catalogue" class="product-docs" aria-labelledby="docs-title">
         <img src="/downloads/{html.escape(doc["covers"][lang])}" alt="" width="90" height="127" loading="lazy">
-        <div><h2 id="docs-title">{heading}</h2><bdi>{html.escape(doc["models"])}</bdi>
+        <div><h2 id="docs-title">{heading}</h2><bdi>{html.escape(doc["models"][lang])}</bdi>
           <div class="doc-links">{''.join(links)}</div>
         </div>
       </section>"""
@@ -796,6 +817,9 @@ def build_project(p, i, L):
     if vids:
         video_label = "Watch in English" if L == "en" and p.get("videos") and videos[0].get("language") == "en" else u["videos"]
         meta.append(f'<a href="#videos">▶ {video_label}</a>')
+    if p["slug"] in PROJECT_DOCUMENTS:
+        caption = "کاتالوگ PDF" if L == "fa" else "PDF catalogue"
+        meta.append(f'<a href="#catalogue">{caption}</a>')
     body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], d["short"],
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
 <section class="block"><div class="wrap">

@@ -567,3 +567,19 @@ html:has(.media-viewer[open]){overflow:hidden}
 [data-project-gallery="cnc-kettle-spinning"] .motion-stage video,
 [data-project-gallery="cnc-kettle-spinning"] .motion-stage .main{aspect-ratio:1}
 [data-project-gallery="cnc-kettle-spinning"] .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+#catalogue{scroll-margin-top:94px}
+.mobile-dock{display:none}
+@media screen and (max-width:860px){
+  html{--dock-size:calc(68px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--dock-size) + 10px)}
+  body{padding-bottom:var(--dock-size)}
+  .mobile-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:55;min-height:var(--dock-size);padding:4px env(safe-area-inset-right,0px) calc(4px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px);background:#202427;color:#d4d8de;border-top:1px solid #ffffff20;box-shadow:0 -4px 18px #13171c1c}
+  .mobile-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:clamp(11px,3.2vw,13px);line-height:1.45;font-weight:550;color:inherit}
+  .mobile-dock span{display:grid;place-items:center;width:34px;height:32px;border-radius:11px}
+  .mobile-dock a[aria-current]{color:white;font-weight:750}
+  .mobile-dock a[aria-current] span,.mobile-dock a:active span{background:var(--accent-btn);color:white}
+  .mobile-dock a:focus-visible{outline:2px solid #ffbd89;outline-offset:-2px}
+  .fab-phone{bottom:calc(var(--dock-size) + 12px);height:48px;width:48px;inset-inline-end:14px;z-index:54}
+  body:has(input:focus,textarea:focus) :is(.mobile-dock,.fab-phone){display:none}
+}
+a[href="#catalogue"]{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid #ee91638c;background:#d9622b20;color:#ffc39f;font-size:14px;font-weight:650;border-radius:9px}

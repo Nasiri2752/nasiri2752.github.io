@@ -628,10 +628,20 @@ CONTACT = {
 }
 
 
+def catalogue(file, fa, en):
+    return {"models":{"fa":fa,"en":en}, "files":{"fa":file+".pdf"},
+            "covers":dict.fromkeys(("fa","en"),file+".jpg")}
+
+ROBOT_CATALOGUE = catalogue("Mobile-Robots-FA", "ربات‌های حمل بار و رستورانی", "Cargo and restaurant robots")
 PROJECT_DOCUMENTS = {
+    "postal-sorting-robots": ROBOT_CATALOGUE,
+    "waiter-robots": ROBOT_CATALOGUE,
+    "dual-purpose-cnc": catalogue("CNC-FA", "جدول فنی نسخه‌ی پیشین دستگاه", "Specifications for the earlier version"),
+    "cable-drawing-robot": catalogue("Farshchian-FA", "ربات نقاش فرشچیان", "Farshchian drawing robot"),
+    "knee-prosthesis-test-rig": catalogue("Knee-FA", "ASTM F1223", "ASTM F1223"),
     "dmd-powder-feeder": {
-        "models": "PSM100 / PSM200",
-        "files": {lang: f"Enteha-PSM-Catalogue-{lang}-v4.0.pdf" for lang in ("fa", "en")},
-        "covers": {lang: f"Enteha-PSM-Catalogue-{lang}-v4.0.jpg" for lang in ("fa", "en")},
+        "models": dict.fromkeys(("fa","en"),"PSM100 / PSM200"),
+        "files": {lang: f"PSM-{lang}.pdf" for lang in ("fa", "en")},
+        "covers": {lang: f"PSM-{lang}.jpg" for lang in ("fa", "en")},
     },
 }
