@@ -377,7 +377,7 @@ def media_card(m, L, detail=False):
             player = f'<a class="m-play" href="{esc(m["url"])}" target="_blank" rel="noopener">{poster}</a>'
         title_link = ""
         meta = ""
-        if t("body"):
+        if m.get("body_"+L):
             desc += f'<div class="m-story">{t("body")}</div>'
         for project in PROJECTS:
             if project["slug"] in m.get("projects", []):
