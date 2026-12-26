@@ -17,6 +17,19 @@ LANGS = ("fa", "en")
 
 def fa_num(s): return str(s).translate(FA_DIGITS)
 def esc(s): return html.escape(str(s), quote=True)
+
+def video_cover(m, embed, lang):
+    label = {"fa":"پخش ویدیو", "en":"Play video", "ar":"تشغيل الفيديو"}[lang]
+    doc = (f'<!doctype html><html lang="{lang}"><style>body{{margin:0}}'
+           'img{width:100%;height:100%;object-fit:contain;background:#111}'
+           'a{position:absolute;inset:0}a:focus-visible{outline:3px solid orange;outline-offset:-4px}'
+           'span{position:absolute;bottom:6%;left:4%;color:white;background:#111c;'
+           'border-radius:50%;width:clamp(36px,9vw,68px);aspect-ratio:1;display:grid;'
+           'place-items:center;font-size:clamp(18px,4vw,32px)}a:hover span{background:#ad511c}</style>'
+           f'<a href="{esc(embed)}?autoplay=true" aria-label="{label}">'
+           f'<img src="/{esc(m["poster"])}" alt=""><span>▶</span></a></html>')
+    return esc(doc)
+
 def md(s): return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
 def plain(s): return re.sub(r"<[^>]+>", "", re.sub(r"\*\*(.+?)\*\*", r"\1", s))
 
@@ -368,7 +381,7 @@ def media_card(m, L, detail=False):
     title_link = f'<h3><a class="m-title" href="{path}">{title}</a></h3>'
     if detail:
         if m.get("aparat"):
-            player = (f'<iframe src="{esc(media_ld(m,L)["embedUrl"])}" title="{esc(title)}" '
+            player = (f'<iframe src="{esc(media_ld(m,L)["embedUrl"])}" srcdoc="{video_cover(m,media_ld(m,L)["embedUrl"],L)}" title="{esc(title)}" '
                       'allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>')
         elif video:
             player = (f'<a class="m-play" href="{esc(media_url(m))}" target="_blank" rel="noopener">'
