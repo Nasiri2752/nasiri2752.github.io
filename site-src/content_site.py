@@ -597,7 +597,8 @@ PROJECTS = [
    facts=[("Feed rate", "1–100 g/min"), ("Process", "Laser direct metal deposition (DMD)")], awards=[])),
 
  dict(slug="cable-drawing-robot", year=("۱۳۹۹", "2020"), date="2020",
-  imgs=[("p-painter.webp", 896, 1344, "", "")], videos=[],
+  loops=[{"file": "painter-motion.mp4", "poster": "painter-motion.webp", "fa": "رسم گل رز با ربات نقاش کابلی فرشچیان · نمایش با سرعت چهار برابر", "en": "Farshchian cable drawing robot sketching a rose at 4× speed"}],
+  imgs=[("p-painter.webp", 896, 1344, "ربات نقاش کابلی", "Cable drawing robot")], videos=[],
   fa=dict(title="ربات نقاش کابلی", short="ربات کابلی که هر عکس را به نقاشی سیاه‌قلم تبدیل می‌کند و روی بوم می‌کشد.",
    tags=["ربات کابلی", "پردازش تصویر", "کنترل"],
    desc=["یک ربات نقاش بر پایه‌ی مکانیزم ربات‌های کابلی که قلم را با کنترل طول کابل‌ها در صفحه حرکت می‌دهد. این ربات می‌تواند هر عکس را به یک نقاشی سیاه‌قلم تبدیل کند و روی بوم بکشد (در تصویر، طرح یک گل رز را کشیده است)."],

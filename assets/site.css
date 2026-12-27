@@ -583,3 +583,5 @@ html:has(.media-viewer[open]){overflow:hidden}
   body:has(input:focus,textarea:focus) :is(.mobile-dock,.fab-phone){display:none}
 }
 a[href="#catalogue"]{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid #ee91638c;background:#d9622b20;color:#ffc39f;font-size:14px;font-weight:650;border-radius:9px}
+
+[data-project-gallery="cable-drawing-robot"] .motion-stage :is(video,.main){aspect-ratio:4/5;max-height:68vh;object-fit:contain}
