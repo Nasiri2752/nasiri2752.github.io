@@ -597,6 +597,20 @@ PROJECTS = [
    facts=[("Feed rate", "1–100 g/min"), ("Process", "Laser direct metal deposition (DMD)")], awards=[])),
 
  dict(slug="cable-drawing-robot", year=("۱۳۹۹", "2020"), date="2020",
+  aparat_video={
+    "aparat": "bnl976a",
+    "poster": "farshchian-gift.webp",
+    "date": "2026-12-27",
+    "duration": "PT1M",
+    "fa": [
+        "تقدیم به شما | رسم گل رز با ربات فرشچیان",
+        "این شاخه گل، تقدیم به شما. برای ساخت فرشچیان، طرح گل را به مسیر حرکت قلم تبدیل کردم. دو موتور با تغییر هماهنگ طول کابل‌ها، قلم را از رگبرگ‌ها تا لبه‌ی گلبرگ‌ها هدایت می‌کنند."
+    ],
+    "en": [
+        "A rose for you | Farshchian in motion",
+        "The robot translates the outline of a rose into a pen path. Two motors adjust the cable lengths together to trace each leaf vein and petal."
+    ]
+},
   loops=[{"file": "painter-motion.mp4", "poster": "painter-motion.webp", "fa": "رسم گل رز با ربات نقاش کابلی فرشچیان · نمایش با سرعت چهار برابر", "en": "Farshchian cable drawing robot sketching a rose at 4× speed"}],
   imgs=[("p-painter.webp", 896, 1344, "ربات نقاش کابلی", "Cable drawing robot")], videos=[],
   fa=dict(title="ربات نقاش کابلی", short="ربات کابلی که هر عکس را به نقاشی سیاه‌قلم تبدیل می‌کند و روی بوم می‌کشد.",
