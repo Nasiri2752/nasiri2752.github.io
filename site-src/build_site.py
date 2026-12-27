@@ -182,7 +182,7 @@ def media_ld(m, L):
     common = {"name": m["title_" + L], "description": m.get("desc_" + L, ""), "about": {"@id": PERSON_ID},
               "url": media_url(m), "image": BASE + "/" + m["poster"] if m.get("poster") else None}
     if m.get("aparat") or m.get("tw"):
-        o = {"@type": "VideoObject", **common, "thumbnailUrl": common["image"], "uploadDate": m.get("d"),
+        o = {"@type": "VideoObject", **common, "thumbnailUrl": common["image"], "uploadDate": m.get("upload_date", m.get("d")),
              "publisher": {"@type": "Organization", "name": m.get("source_" + L, "")}}
         if m.get("aparat"): o["embedUrl"] = "https://www.aparat.com/video/video/embed/videohash/" + m["aparat"] + "/vt/frame"
     else:

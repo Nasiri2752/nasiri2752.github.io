@@ -224,5 +224,24 @@ window.MEDIA = [
   "desc_en": "Hassan Nasiri Khonsari explains how the test rig measures force and displacement in multiple directions, compares costs with overseas testing and discusses commercial production.",
   "aparat": "iura682",
   "body_fa": "<p>در این قسمت از برنامه «گفت‌وگوی ویژه خبری»، به مناسبت برگزاری جشنواره بین‌المللی خوارزمی، درباره تجربه طراحی و ساخت دستگاه تست تقید و پایداری پروتز زانو صحبت کردم.</p><p>در این گفت‌وگوی کوتاه، از ضرورت انجام این آزمایش‌ها، نحوه عملکرد دستگاه، اندازه‌گیری نیرو و جابه‌جایی در جهات مختلف و اطلاعاتی که نتایج این آزمون‌ها در اختیار پزشکان و جراحان قرار می‌دهد، گفتم. همچنین به هزینه‌های انجام این آزمایش‌ها در خارج از کشور و مسیر پیش‌روی تجاری‌سازی دستگاه پرداختم.</p><p>📅 تاریخ پخش | ۹ اسفند ۱۴۰۱<br>🎙 حسن نصیری خونساری<br>🌐 <a dir=\"ltr\" href=\"https://hassannasiri.ir\">https://hassannasiri.ir</a></p><h2>بخش‌های ویدیو</h2><ol style=\"list-style:none;padding:0\"><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:00</bdi> مقدمه و آغاز گفت‌وگو</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:42</bdi> معرفی دستگاه تست تقید و پایداری پروتز زانو</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:50</bdi> ضرورت ارزیابی پروتزهای زانو</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">01:50</bdi> نحوه عملکرد دستگاه و تحلیل نتایج آزمایش</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">03:15</bdi> انجام آزمایش‌های پروتز زانو در خارج از کشور</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">03:29</bdi> مقایسه هزینه ساخت دستگاه با هزینه آزمایش خارجی</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">03:44</bdi> ساخت صنعتی و مسیر تجاری‌سازی دستگاه</li></ol><p style=\"overflow-wrap:anywhere\">#حسن_نصیری_خونساری #پروتز_زانو #مهندسی_پزشکی #جشنواره_خوارزمی #تجهیزات_پزشکی</p>"
+ },
+ {
+  "id": "khwarizmi-news-14",
+  "projects": [
+   "knee-prosthesis-test-rig"
+  ],
+  "aparat": "gshx2fm",
+  "poster": "media-news14.jpg",
+  "d": "2023-02",
+  "upload_date": "2026-12-27",
+  "title_fa": "گزارش خبر ۱۴ از اختتامیه‌ی جشنواره‌های خوارزمی و گفت‌وگو با حسن نصیری خونساری",
+  "source_fa": "صداوسیما، خبر ساعت ۱۴",
+  "date_fa": "اسفند ۱۴۰۱",
+  "desc_fa": "گزارش خبر ساعت ۱۴ صداوسیما از مراسم اختتامیه‌ی جشنواره‌های خوارزمی و گفت‌وگو با برگزیدگان این رویداد علمی و فناوری.",
+  "body_fa": "<p>در این دوره، طرح طراحی و ساخت دستگاه آزمون تقید و پایداری پروتز زانو موفق به کسب رتبه‌ی دوم بیست‌وچهارمین جشنواره‌ی جوان خوارزمی شد.</p><p>این دستگاه با هدف ارزیابی عملکرد مکانیکی و پایداری مفصل مصنوعی زانو طراحی و ساخته شده است.</p><p>📅 اسفند ۱۴۰۱<br>🌐 <a href=\"https://hassannasiri.ir\" dir=\"ltr\">https://hassannasiri.ir</a></p><p style=\"overflow-wrap:anywhere\">#حسن_نصیری #جشنواره_خوارزمی #مهندسی_مکانیک #مهندسی_پزشکی #پروتز_زانو #طراحی_و_ساخت</p>",
+  "title_en": "Khwarizmi awards ceremony and interview with Hassan Nasiri Khonsari",
+  "source_en": "IRIB 2 PM News",
+  "date_en": "February–March 2023",
+  "desc_en": "IRIB reports from the Khwarizmi awards ceremony. The test rig for evaluating knee implant mechanics and stability took second place at the 24th Khwarizmi Youth Award."
  }
 ];
